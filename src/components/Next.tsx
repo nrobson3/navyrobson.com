@@ -40,7 +40,7 @@ export function Next() {
           ))}
         </ul>
         <p className="mt-10 text-[0.8125rem] text-graphite">
-          © 2026 Navy Robson. Every model on this site was designed and checked by me in Fusion 360.
+          © 2026 Navy Robson. How each project was made is noted on its page.
         </p>
       </div>
     </section>

@@ -1,13 +1,13 @@
 import { useRef } from 'react'
-import { about, hero, heroCallouts, links } from '@/content'
+import { about, hero, heroCallouts, links, workPath } from '@/content'
 import { useScrollProgress } from '@/hooks/useScrollProgress'
 import { Plate } from './Plate'
 
 /**
- * Calibre plate: the exploded gearbox fills the right two-thirds, half drawn and half lit.
+ * Calibre plate: the lead project's plate fills the right two-thirds, half drawn and half lit.
  * Desktop: the section is taller than the viewport; while its stage is pinned, scroll moves
  * the seam up the plate until the whole assembly is lit. Phones: the plate and its caption
- * stand down (the gearbox has its own spread in Projects) and the name, intro and links
+ * stand down (the project has its own spread in Projects) and the name, intro and links
  * fill the first screen, set low like the desktop copy.
  */
 export function Hero() {
@@ -20,12 +20,16 @@ export function Hero() {
           plate={hero.plate}
           alt={hero.alt}
           priority
+          lazy
           className="hero-plate max-md:hidden"
           callouts={heroCallouts}
         />
         {/* Spec caption: bottom right, under the plate's lit half */}
         <p className="absolute right-[clamp(1rem,6vw,5.5rem)] bottom-[clamp(2rem,9vh,5rem)] w-60 border-t border-rule pt-3 text-[0.8125rem] leading-relaxed text-graphite max-md:hidden">
-          <span className="block font-medium text-ink">{hero.caption}</span>
+          <a href={workPath(hero.plate)} className="link mb-1 inline-block font-medium text-ink">
+            {hero.caption}
+          </a>
+          <br />
           {hero.fact}
         </p>
         <div className="absolute bottom-[clamp(2rem,9vh,5rem)] left-[clamp(1rem,6vw,5.5rem)] max-w-[35rem] max-md:static">

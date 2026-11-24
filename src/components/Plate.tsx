@@ -5,9 +5,12 @@ type Props = {
   plate: string
   alt: string
   className?: string
-  /** load eagerly (the hero) instead of lazily */
+  /** fetch first (the plate a page opens on) */
   priority?: boolean
+  /** lazy even when it is the priority image, for a plate a phone hides (the hero) */
+  lazy?: boolean
   callouts?: Callout[]
+  style?: CSSProperties
 }
 
 /**
@@ -16,11 +19,11 @@ type Props = {
  * The parent sets --s (0 = all lit, 1 = all drawing) from scroll; CSS derives the seam and
  * draws each dimension callout once the seam has passed its tip.
  */
-export function Plate({ plate, alt, className = '', priority = false, callouts = [] }: Props) {
-  const loading = priority ? 'eager' : 'lazy'
+export function Plate({ plate, alt, className = '', priority = false, lazy = false, callouts = [], style }: Props) {
+  const loading = priority && !lazy ? 'eager' : 'lazy'
   const base = `/plates/${plate}`
   return (
-    <figure className={`plate aspect-[3/4] ${className}`}>
+    <figure className={`plate aspect-[3/4] ${className}`} style={style}>
       <img
         src={`${base}/render.webp`}
         alt={alt}

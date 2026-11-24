@@ -159,7 +159,7 @@ html { scrollbar-color: var(--color-rule) var(--color-ground); scroll-padding-to
   right: clamp(4rem, 12vw, 13rem);
   --edge: linear-gradient(90deg, transparent, #000 16%);
 }
-/* phones drop the hero plate (Hero.tsx); the gearbox keeps its own spread in Projects */
+/* phones drop the hero plate (Hero.tsx); the project keeps its own spread in Projects */
 
 /* ---------- project spreads ----------
    Desktop: plate and label both pin for the article's extra 60svh; the seam falls from
@@ -175,10 +175,119 @@ html { scrollbar-color: var(--color-rule) var(--color-ground); scroll-padding-to
   .spread-flip .spread-label { grid-column: 1 / span 4; }
 }
 
+/* ---------- project pages ----------
+   The study reads like a catalogue's technical section: one text column at a comfortable
+   measure, figures and tables at the column's full width, the page's contents pinned in the
+   left margin with the section being read marked by the champagne rule. */
+.work-section {
+  padding-block: clamp(3.5rem, 10vh, 6.5rem);
+  border-top: 1px solid var(--color-rule);
+}
+.work-section:first-child { border-top: 0; }
+.work-section > * + * { margin-top: 1.5rem; }
+.work-h2 {
+  margin-bottom: clamp(1.75rem, 4vh, 2.5rem);
+  font-size: clamp(1.75rem, 2.8vw, 2.625rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+.work-prose {
+  max-width: 36em;
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
+  line-height: 1.7;
+  color: var(--color-ink-soft);
+}
+.work-prose strong, .work-note strong { font-weight: 500; color: var(--color-ink); }
+.work-list > li { position: relative; padding-left: 1.5rem; }
+.work-list > li + li { margin-top: 0.75rem; }
+.work-list > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.85em;
+  width: 0.625rem;
+  height: 1px;
+  background: var(--color-graphite);
+}
+.work-note {
+  max-width: 36em;
+  border-left: 1px solid var(--color-graphite);
+  padding-left: 1.25rem;
+  line-height: 1.7;
+  color: var(--color-ink-soft);
+}
+.work-section > figure.work-wide { margin-block: clamp(2.25rem, 6vh, 3.5rem); }
+/* a drawing or a studio print is a sheet laid on the black page, edged by a hairline,
+   not a picture blended into it */
+.work-sheet { outline: 1px solid var(--color-rule); }
+
+.work-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.work-table th, .work-table td {
+  padding: 0.75rem 1.25rem 0.75rem 0;
+  border-bottom: 1px solid var(--color-rule);
+  text-align: left;
+  vertical-align: top;
+}
+.work-table th:last-child, .work-table td:last-child { padding-right: 0; }
+.work-table thead th { padding-top: 0; font-size: 0.8125rem; font-weight: 400; color: var(--color-graphite); }
+.work-table tbody th { width: 38%; font-weight: 400; color: var(--color-ink-soft); }
+.work-table td { color: var(--color-ink); }
+.work-table strong { font-weight: 500; }
+
+.work-rail { position: sticky; top: 7rem; padding-block: clamp(3.5rem, 10vh, 6.5rem); }
+.work-rail ol { border-left: 1px solid var(--color-rule); }
+.work-rail a {
+  display: block;
+  margin-left: -1px;
+  padding: 0.4rem 0 0.4rem 1rem;
+  border-left: 1px solid transparent;
+  font-size: 0.875rem;
+  color: var(--color-graphite);
+  transition: color 200ms ease, border-color 200ms ease;
+}
+.work-rail a:hover { color: var(--color-ink); }
+.work-rail a[aria-current] { border-left-color: var(--color-accent); color: var(--color-ink); }
+
+/* the next project's render, blended into the ground with the plates' own vignette */
+.work-next-plate {
+  width: 100%;
+  max-width: 15rem;
+  aspect-ratio: 3 / 4;
+  justify-self: end;
+  object-fit: cover;
+  -webkit-mask-image: radial-gradient(ellipse 74% 70% at 50% 46%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 74% 70% at 50% 46%, #000 60%, transparent 100%);
+}
+
+/* ---------- charts ---------- */
+.chart text { font-family: inherit; fill: var(--color-graphite); }
+.chart .chart-axis { fill: var(--color-ink-soft); }
+.chart .chart-band-label { fill: var(--color-accent); }
+.chart .chart-point-label { fill: var(--color-ink); }
+.chart line, .chart path, .chart rect { vector-effect: non-scaling-stroke; }
+.chart-grid { stroke: var(--color-rule); stroke-width: 1; }
+.chart-zero { stroke: var(--color-graphite); stroke-width: 1; stroke-dasharray: 2 4; }
+.chart-band { fill: var(--color-accent); fill-opacity: 0.1; stroke: var(--color-accent); stroke-opacity: 0.45; stroke-width: 1; }
+.chart-line { fill: none; stroke: var(--color-ink); stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: round; }
+.chart-point { fill: var(--color-accent); }
+
+/* ---------- page changes ----------
+   Moving between the homepage and a project page crossfades, and the project's plate travels
+   from its spread to the top of its page (both carry the same view-transition-name). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.site-bar { view-transition-name: site-bar; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 280ms; }
+::view-transition-group(*) { animation-duration: 560ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+
 /* Without motion every plate holds one composed state: drawn above, lit below, callouts
    below the seam already drawn. */
 @media (prefers-reduced-motion: reduce) {
   .hero .plate, .spread .plate { --s: 0.45; }
+  .callout { --t: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

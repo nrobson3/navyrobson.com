@@ -11,11 +11,21 @@ export const about =
   "I design mechanisms, moulded parts and production drawings in Fusion 360, and I check each one with measured numbers before it's built. " +
   "I'm working toward co-op roles in mechanical design."
 
+/** Each project's page lives at /work/<slug>/. */
+export const slugs: Record<string, string> = {
+  fsae: 'fsae-front-suspension',
+  gimbal: 'fpv-camera-gimbal',
+  snapfit: 'snap-fit-sensor-housing',
+  gearbox: 'helical-planetary-gearbox',
+  brake: 'driverless-service-brake',
+}
+export const workPath = (id: string) => `/work/${slugs[id]}/`
+
 export const hero = {
-  plate: 'gearbox',
-  alt: 'Exploded 16:1 helical planetary gearbox: motor flange, sun gear, two planet carriers, ring gear and output cap',
-  caption: '16:1 helical planetary gearbox',
-  fact: 'Measured mesh gap 0.1636 mm, identical on all three planets.',
+  plate: 'fsae',
+  alt: 'The left front corner of an FSAE-class suspension: hub, brake disc and caliper, the upright, wishbones, and the pushrod up to the rocker and coilover',
+  caption: 'FSAE-class front suspension',
+  fact: 'Upright FEA: 170 MPa peak, safety factor 2.30 on yield.',
 }
 
 export const chapters = [
@@ -28,12 +38,12 @@ export const chapters = [
 ] as const
 
 // ---------- Chapter 3: Skills and qualifications ----------
-// Every row says where it can be checked: a project anchor on this page or a public link.
+// Every row says where it can be checked: a project page or a public link.
 export type Proof = { label: string; href: string }
 export type SkillRow = { name: string; detail: string; proof: Proof[] }
 export type SkillGroup = { title: string; rows: SkillRow[] }
 
-const at = (id: string, label: string): Proof => ({ label, href: `#project-${id}` })
+const at = (id: string, label: string): Proof => ({ label, href: workPath(id) })
 
 export const skillsIntro = 'What I use and how well, with each line pointing to where you can check it.'
 
@@ -44,7 +54,7 @@ export const skills: SkillGroup[] = [
       {
         name: 'Autodesk Fusion 360',
         detail: 'My main tool, used daily: parametric parts, assemblies with joints and motion links, rendering and drawings. The tools behind these models are public on GitHub.',
-        proof: [at('gimbal', 'Gimbal'), at('gearbox', 'Gearbox'), at('snapfit', 'Housing'), { label: 'GitHub', href: links.github }],
+        proof: [at('fsae', 'Suspension'), at('gimbal', 'Gimbal'), at('snapfit', 'Housing'), { label: 'GitHub', href: links.github }],
       },
       {
         name: 'Onshape',
@@ -54,7 +64,7 @@ export const skills: SkillGroup[] = [
       {
         name: 'Drawings and GD&T',
         detail: 'ISO and ANSI sheets with sections, datums and geometric tolerances, generated from the model.',
-        proof: [at('snapfit', 'Housing'), at('gimbal', 'Gimbal')],
+        proof: [at('fsae', 'Suspension'), at('snapfit', 'Housing'), at('gimbal', 'Gimbal')],
       },
     ],
   },
@@ -64,7 +74,7 @@ export const skills: SkillGroup[] = [
       {
         name: 'Mechanism design',
         detail: 'Gear trains, linkages, rack and pinion, and lost-motion overrides, checked across their full range.',
-        proof: [at('gimbal', 'Gimbal'), at('gearbox', 'Gearbox'), at('brake', 'Brake')],
+        proof: [at('fsae', 'Suspension'), at('gimbal', 'Gimbal'), at('gearbox', 'Gearbox'), at('brake', 'Brake')],
       },
       {
         name: 'Design for injection moulding',
@@ -73,18 +83,18 @@ export const skills: SkillGroup[] = [
       },
       {
         name: 'Design for 3D printing',
-        detail: 'Flexures sized to strain limits, print orientation, and clearances that survive FDM tolerance.',
-        proof: [at('gripper', 'Gripper'), at('gimbal', 'Gimbal')],
+        detail: 'Print orientation, printable gear teeth, and clearances that survive FDM tolerance.',
+        proof: [at('gimbal', 'Gimbal'), at('gearbox', 'Gearbox')],
       },
       {
         name: 'Analysis',
-        detail: 'Hand calculations, safety factors, clearance and motion studies, and tolerance checks.',
-        proof: [at('gripper', 'Gripper'), at('gimbal', 'Gimbal')],
+        detail: "FEA with mesh refinement, fatigue by Miner's rule, safety factors, clearance sweeps and tolerance stack-ups.",
+        proof: [at('fsae', 'Suspension'), at('gimbal', 'Gimbal')],
       },
       {
         name: 'Reverse engineering',
         detail: 'Parametric models from photos, sketches and old drawings, with the uncertain dimensions flagged.',
-        proof: [at('link', 'NASA link')],
+        proof: [{ label: 'Upwork portfolio', href: links.upwork }],
       },
     ],
   },
@@ -148,7 +158,7 @@ export const experience = {
       quote:
         'The guy went above and beyond, I just asked for a simple cad model and he gave me a full motion analysis...',
       source: 'Client review of the camera gimbal, Upwork, 5.0',
-      link: { label: 'See the gimbal', href: '#project-gimbal' },
+      link: { label: 'See the gimbal', href: workPath('gimbal') },
     },
     {
       quote:
@@ -189,13 +199,11 @@ export const beyond: BeyondEntry[] = [
     name: 'Western Formula Racing',
     role: 'Team Member, since October 2026',
     text:
-      'For my recruit project I designed the driverless service brake shown above: a motor-driven crank with a lost-motion link so the driver can always override, checked against the FSAE Driverless rules.',
+      "Western's Formula SAE team. I joined in October 2026; my recruit project is a test stand for mounting and aligning drivetrain sprockets.",
     facts: [
-      { term: 'Project', value: 'Driverless service-brake actuator' },
-      { term: 'Rule check', value: 'FSAE Rules and Driverless Supplement' },
-      { term: 'Delivered', value: 'Report, drawings, STEP models and CAN messages' },
+      { term: 'Recruit project', value: 'Sprocket-mount test stand, drivetrain' },
+      { term: 'Design review', value: 'December 2026' },
     ],
-    link: { label: 'See the brake', href: '#project-brake' },
   },
   {
     id: 'blackline',
@@ -216,7 +224,7 @@ export const beyond: BeyondEntry[] = [
     text:
       'The tools behind these models are public: scripts that build and check Fusion 360 parts, and moulding checks that run on any STL.',
     facts: [
-      { term: 'fusion360-parametric-parts', value: 'Gearset, gripper and housing generators with verification' },
+      { term: 'fusion360-parametric-parts', value: 'Gear and housing generators, each with its own verification' },
       { term: 'injection-moulding-analyzer', value: 'Draft, undercuts, wall thickness and parting lines from an STL; 29 tests' },
       { term: 'cad-drawing-generator', value: 'ISO drawing sheets generated from a model, sections cut from meshes; 34 tests' },
     ],
@@ -225,7 +233,7 @@ export const beyond: BeyondEntry[] = [
 ]
 
 export const projectsIntro =
-  'Six builds. Each one is shown first as its drawing and then as the finished model, with the numbers I checked it against.'
+  'Five builds, led by a full front suspension. Each is shown first as its drawing and then as the finished model, with the numbers I checked it against. Open any of them for the full study.'
 
 export type Spec = { term: string; value: string }
 /** A dimension callout on a plate: tip in % of the plate (x across, y down), leader runs to the given side. */
@@ -249,19 +257,15 @@ export const callouts: Record<string, Callout[]> = {
     { x: 62, y: 38, side: 'right', label: 'Slotted pull-link' },
     { x: 42, y: 50, side: 'left', label: 'AK80-9 motor' },
   ],
-  link: [
-    { x: 61, y: 35, side: 'right', label: 'Pin Ø6.06 mm, flagged' },
-    { x: 35, y: 60, side: 'left', label: 'Holes 7/32 in' },
-  ],
-  gripper: [
-    { x: 33, y: 50, side: 'left', label: 'Flexure 0.8 mm' },
-    { x: 67, y: 46, side: 'right', label: 'Jaw gap 14.0 to 3.6 mm' },
+  fsae: [
+    { x: 44, y: 31, side: 'right', label: '279 poses, 0 collisions' },
+    { x: 66, y: 60, side: 'right', label: 'Upright FoS 2.30' },
   ],
 }
 /** The hero plate's left edge fades into the copy, so its callouts all run right. */
 export const heroCallouts: Callout[] = [
-  { x: 38, y: 32, side: 'right', label: 'Mesh gap 0.1636 mm' },
-  { x: 66, y: 62, side: 'right', label: 'Ring 54T, helix 15°' },
+  { x: 44, y: 31, side: 'right', label: '279 poses, 0 collisions' },
+  { x: 66, y: 60, side: 'right', label: 'Upright FoS 2.30' },
 ]
 export type Project = {
   id: string
@@ -280,8 +284,22 @@ const onUpwork = (id: string) => ({ label: 'On my Upwork profile', href: `${link
 
 // Each project is one calibre plate: linework that lights into the render.
 // Art is generated by art/make_web_art.py into public/plates/<id>/.
-// Every label uses the same schema, so the six read as one collection.
+// Every label uses the same schema, so the five read as one collection.
 export const projects: Project[] = [
+  {
+    id: 'fsae',
+    name: 'FSAE-class front suspension',
+    summary:
+      'A pushrod double-wishbone front suspension for a 10-inch FSAE-class car, taken from requirements to a GD&T drawing. Every number traces back to the file that produced it.',
+    made: 'Independent design, October to November 2026',
+    specs: [
+      { term: 'Upright FEA', value: '170 MPa peak, FoS 2.30 on yield' },
+      { term: "Fatigue, Miner's rule", value: 'Factor 3.24 over 3,000 km' },
+      { term: 'Pose sweep', value: '279 poses, 0 collisions' },
+      { term: 'Requirements', value: '64 pass, 4 deviations, 1 action' },
+    ],
+    alt: 'FSAE-class front corner: the upright, wishbones, pushrod and brake disc inside the wheel',
+  },
   {
     id: 'gimbal',
     name: '2-axis FPV camera gimbal',
@@ -316,51 +334,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'brake',
-    name: 'Driverless service brake',
-    summary:
-      'A motor-driven brake actuator for a driverless Formula SAE car. A slotted link lets the driver always press harder than the motor.',
-    made: 'Western Formula Racing recruit project, October 2026',
-    specs: [
-      { term: 'Actuator', value: 'CubeMars AK80-9 motor' },
-      { term: 'Driver override', value: 'Slotted lost-motion link' },
-      { term: 'Rule check', value: 'FSAE Rules and Driverless Supplement' },
-      { term: 'Delivered', value: 'Report, drawings, STEP models, CAN messages' },
-    ],
-    alt: 'Brake pedal with a gold motor bracket, crank and slotted pull-link on a reference pedal box',
-    links: [{ label: 'Design code on GitHub', href: 'https://github.com/nrobson3/driverless-service-brake' }],
-  },
-  {
-    id: 'link',
-    name: 'Photo to CAD: 1977 NASA drive link',
-    summary:
-      'Two archive photos and a scale card turned into a parametric model. The card stood off the part plane, so I rescaled on the boss.',
-    made: 'Reverse-engineering exercise, October 2026',
-    specs: [
-      { term: 'Input', value: '2 photos, 1 scale card' },
-      { term: 'Within 1.7% of standard', value: '12 of 14 features' },
-      { term: 'Bodies', value: 'Plate, boss, weld' },
-      { term: 'STEP round trip', value: '0 ppm volume change' },
-    ],
-    alt: 'Stainless steel drive link with a turned boss and pin',
-    links: [onUpwork('2110900435569803264')],
-  },
-  {
-    id: 'gripper',
-    name: 'Single-piece compliant gripper',
-    summary:
-      'Parallel jaws that print as one part, with no pins, screws or springs. All motion comes from flexure hinges sized against PLA.',
-    made: 'Original design, August 2026',
-    specs: [
-      { term: 'Flexure', value: '0.8 mm, two nozzle widths' },
-      { term: 'Peak strain', value: '1.05% at 12°' },
-      { term: 'Safety factor', value: '1.9 PLA, 3.8 PETG' },
-      { term: 'Jaw gap', value: '14.0 to 3.6 mm' },
-    ],
-    alt: 'Orange single-piece gripper with two parallelogram flexure linkages and long handles',
-    links: [{ label: 'Generator script on GitHub', href: 'https://github.com/nrobson3/fusion360-parametric-parts' }],
-  },
-  {
     id: 'gearbox',
     name: '16:1 helical planetary gearbox',
     summary:
@@ -372,10 +345,25 @@ export const projects: Project[] = [
       { term: 'Helix / pressure angle', value: '15° / 20°' },
       { term: 'Mesh gap', value: '0.1636 mm on all three planets' },
     ],
-    alt: hero.alt,
+    alt: 'Exploded 16:1 helical planetary gearbox: motor flange, sun gear, two planet carriers, ring gear and output cap',
     links: [
       { label: 'Gear generator on GitHub', href: 'https://github.com/nrobson3/fusion360-parametric-parts' },
       onUpwork('2082124352456065024'),
     ],
+  },
+  {
+    id: 'brake',
+    name: 'Driverless service brake',
+    summary:
+      'A motor-driven brake actuator for a driverless Formula SAE car. A slotted link lets the driver always press harder than the motor.',
+    made: 'Independent design study, October 2026',
+    specs: [
+      { term: 'Actuator', value: 'CubeMars AK80-9 motor' },
+      { term: 'Driver override', value: 'Slotted lost-motion link' },
+      { term: 'Rule check', value: 'FSAE Rules and Driverless Supplement' },
+      { term: 'Package', value: 'Report, drawings, STEP models, CAN messages' },
+    ],
+    alt: 'Brake pedal with a gold motor bracket, crank and slotted pull-link on a reference pedal box',
+    links: [{ label: 'Design code on GitHub', href: 'https://github.com/nrobson3/driverless-service-brake' }],
   },
 ]
