@@ -331,5 +331,8 @@ export const fsae: WorkPage = {
       ],
     },
   ],
-  files: [{ label: 'Upright drawing FS1-UPR-001', href: `${img}/FS1-UPR-001.pdf`, note: 'PDF' }],
+  files: [
+    { label: 'Code, data and the full write-up', href: 'https://github.com/nrobson3/fsae-front-suspension', note: 'GitHub' },
+    { label: 'Upright drawing FS1-UPR-001', href: `${img}/FS1-UPR-001.pdf`, note: 'PDF' },
+  ],
 }

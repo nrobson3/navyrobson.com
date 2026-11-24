@@ -299,6 +299,7 @@ export const projects: Project[] = [
       { term: 'Requirements', value: '64 pass, 4 deviations, 1 action' },
     ],
     alt: 'FSAE-class front corner: the upright, wishbones, pushrod and brake disc inside the wheel',
+    links: [{ label: 'Code and full write-up on GitHub', href: 'https://github.com/nrobson3/fsae-front-suspension' }],
   },
   {
     id: 'gimbal',
