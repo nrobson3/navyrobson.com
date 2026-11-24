@@ -140,7 +140,7 @@ export const experience = {
   summary:
     'I take small, well-defined jobs: mechanisms, moulded parts, sketch or photo to CAD, and drawing sets. Every delivery comes as the native Fusion 360 file, STEP, STL where it is printed, and PDF drawings, with a note listing each assumption I made.',
   stats: [
-    { term: 'Jobs', value: '15+' },
+    { term: 'Jobs', value: '20+' },
     { term: 'Job Success', value: '100%' },
     { term: 'Rating', value: '5.0 on all 9 reviews' },
     { term: 'Repeat clients', value: '3' },
@@ -197,7 +197,7 @@ export const beyond: BeyondEntry[] = [
   {
     id: 'wfr',
     name: 'Western Formula Racing',
-    role: 'Team Member, since October 2026',
+    role: 'Team Member (Drivetrain), since October 2026',
     text:
       "Western's Formula SAE team. I joined in October 2026; my recruit project is a test stand for mounting and aligning drivetrain sprockets.",
     facts: [
