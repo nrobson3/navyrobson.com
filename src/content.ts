@@ -69,7 +69,7 @@ export const skills: SkillGroup[] = [
     ],
   },
   {
-    title: 'Engineering',
+    title: 'Design and analysis',
     rows: [
       {
         name: 'Mechanism design',
@@ -122,12 +122,17 @@ export const skills: SkillGroup[] = [
 
 // ---------- Chapter 6: What's next ----------
 export const next = {
-  intro: 'Mechanical engineering, aimed at aerospace and motorsport.',
+  intro: 'Mechanical engineering, aimed at vehicles, motorsport and defence.',
   body: [
-    "After Western's common first year I'm going into mechanical engineering. I want to work where engineering is held to the tightest numbers: aerospace and motorsport, at places like Lockheed Martin or a Formula 1 team.",
+    "After Western's common first year I'm going into mechanical engineering. I want to work where engineering is held to the tightest numbers: at Tesla, in a Formula 1 team and in Canadian defence.",
     "The steps toward that start now: co-op and internship roles in mechanical design, and the Western Formula Racing team.",
   ],
   closing: 'Hiring for co-op or a design role?',
+  buyer: {
+    term: 'For product people and shops',
+    line: 'I do CAD and design for manufacture: models in Fusion 360, moulded parts checked for draft and undercuts, and drawings a shop can quote from.',
+    contact: 'Message me on LinkedIn',
+  },
 }
 
 // ---------- Chapter 4: Experience ----------
@@ -151,7 +156,7 @@ export const experience = {
     {
       quote:
         'Navy took our unusual project and went above and beyond to deliver excellent results...',
-      source: 'Client review, garage-door cable guide mechanism, Upwork, 5.0',
+      source: 'Client review, Upwork, 5.0',
       link: { label: 'Upwork profile and reviews', href: links.upwork },
     },
     {
@@ -299,7 +304,10 @@ export const projects: Project[] = [
       { term: 'Requirements', value: '64 pass, 4 deviations, 1 action' },
     ],
     alt: 'FSAE-class front corner: the upright, wishbones, pushrod and brake disc inside the wheel',
-    links: [{ label: 'Code and full write-up on GitHub', href: 'https://github.com/nrobson3/fsae-front-suspension' }],
+    links: [
+      { label: 'Code and full write-up on GitHub', href: 'https://github.com/nrobson3/fsae-front-suspension' },
+      onUpwork('2125243881633497088'),
+    ],
   },
   {
     id: 'gimbal',

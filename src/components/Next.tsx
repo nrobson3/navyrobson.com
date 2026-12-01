@@ -39,6 +39,18 @@ export function Next() {
             </li>
           ))}
         </ul>
+        {/* the second door: people with a part to make, not a role to fill */}
+        <dl className="mt-8 text-[0.9375rem]">
+          <div className="grid gap-x-8 gap-y-1 border-b border-rule py-4 md:grid-cols-[minmax(13rem,1fr)_2fr]">
+            <dt className="text-graphite">{next.buyer.term}</dt>
+            <dd className="max-w-[42em] leading-relaxed text-ink-soft">
+              {next.buyer.line}{' '}
+              <a className="link whitespace-nowrap" href={links.linkedin}>
+                {next.buyer.contact}
+              </a>
+            </dd>
+          </div>
+        </dl>
         <p className="mt-10 text-[0.8125rem] text-graphite">
           © 2026 Navy Robson. How each project was made is noted on its page.
         </p>
