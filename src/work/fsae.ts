@@ -335,7 +335,7 @@ export const fsae: WorkPage = {
     { label: 'Code, data and the full write-up', href: 'https://github.com/nrobson3/fsae-front-suspension', note: 'GitHub' },
     { label: 'Upright drawing FS1-UPR-001', href: `${img}/FS1-UPR-001.pdf`, note: 'PDF' },
     {
-      label: 'The suspension on my Upwork profile',
+      label: 'On my Upwork profile',
       href: 'https://www.upwork.com/freelancers/navyrobson?p=2125243881633497088',
       note: 'Upwork',
     },

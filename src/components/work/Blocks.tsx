@@ -41,12 +41,14 @@ type ScaleSpec = NonNullable<Extract<Block, { type: 'figure' }>['scale']>
 /** The colour scale under a contour plot, drawn in the page's own type. */
 function Scale({ scale: s }: { scale: ScaleSpec }) {
   const pos = (v: number) => `${((v - s.min) / (s.max - s.min)) * 100}%`
+  // a label at either end of the bar stays inside it: centred, it would hang past a phone's screen
+  const shift = (v: number) => (v === s.min ? 'translate-x-0' : v === s.max ? '-translate-x-full' : '-translate-x-1/2')
   return (
     <div className="mt-5 max-w-[26rem] text-[0.75rem] text-graphite">
       <div className="h-1.5" style={{ background: `linear-gradient(90deg, ${s.stops.join(', ')})` }} />
       <div className="relative mt-2 h-4">
         {s.ticks.map((t, i) => (
-          <span key={t} className="absolute -translate-x-1/2 whitespace-nowrap tabular-nums" style={{ left: pos(t) }}>
+          <span key={t} className={`absolute ${shift(t)} whitespace-nowrap tabular-nums`} style={{ left: pos(t) }}>
             {i === s.ticks.length - 1 ? `${t} ${s.unit}` : t}
           </span>
         ))}
