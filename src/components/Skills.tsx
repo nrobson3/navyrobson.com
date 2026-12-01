@@ -17,11 +17,11 @@ export function Skills() {
               {g.rows.map((r) => (
                 <div
                   key={r.name}
-                  className="grid gap-x-8 gap-y-1 border-b border-rule py-4 first:pt-0 md:grid-cols-[minmax(11rem,1fr)_2fr_minmax(9rem,1fr)]"
+                  className="grid gap-x-8 gap-y-1 border-b border-rule py-4 first:pt-0 md:grid-cols-[minmax(9rem,1fr)_2fr] lg:grid-cols-[minmax(11rem,1fr)_2fr_minmax(9rem,1fr)]"
                 >
                   <dt className="text-ink">{r.name}</dt>
                   <dd className="leading-relaxed text-ink-soft">{r.detail}</dd>
-                  <dd className="flex flex-wrap items-start gap-x-4 gap-y-1 text-[0.875rem] md:justify-end">
+                  <dd className="flex flex-wrap items-start gap-x-4 gap-y-1 text-[0.875rem] md:col-start-2 lg:col-start-auto lg:justify-end">
                     {r.proof.map((p) => (
                       <a key={p.label} className="link" href={p.href}>
                         {p.label}

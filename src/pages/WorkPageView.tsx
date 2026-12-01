@@ -20,7 +20,7 @@ export function WorkPageView({ id }: { id: string }) {
     <>
       <main>
         <PlateSpread project={project} flip heading="h1">
-          {page.howMade && <p className="mt-8 max-w-[34em] text-[0.8125rem] leading-relaxed text-graphite">{page.howMade}</p>}
+          {page.howMade && <p className="mt-[var(--block)] max-w-[34em] text-[0.8125rem] leading-relaxed text-graphite">{page.howMade}</p>}
         </PlateSpread>
 
         <div className="grid border-t border-rule px-[clamp(1rem,6vw,5.5rem)] md:grid-cols-12 md:gap-x-[clamp(1.5rem,3vw,3rem)]">

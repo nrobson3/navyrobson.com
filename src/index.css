@@ -12,6 +12,14 @@
   --font-sans: "Host Grotesk Variable", system-ui, sans-serif;
 }
 
+/* The hero sets its plate beside the copy only in a window that is wide, and wider than it
+   is tall; everywhere else (phones, tablets held upright, half-screen windows) it stacks. */
+@custom-variant stacked {
+  @media (width < 64rem), (aspect-ratio < 11/10) {
+    @slot;
+  }
+}
+
 :root {
   color-scheme: dark;
   background: var(--color-ground);
@@ -138,10 +146,13 @@ html { scrollbar-color: var(--color-rule) var(--color-ground); scroll-padding-to
 }
 .callout-right .callout-label { left: calc(var(--end) * 1% + 0.5rem); }
 .callout-left .callout-label { right: calc((100 - var(--end)) * 1% + 0.5rem); }
-/* Phones have no ground outside a full-width plate; the same values are in the spec
-   table directly below each plate, so the callouts stand down there. */
-@media (max-width: 767px) {
-  .callout { display: none; }
+/* A label needs open ground beside its plate. Where there is none (phones, tablets, tall
+   windows) the callouts stand down; the same values are in the spec table by each plate. */
+@media (width < 80rem), (aspect-ratio < 7/5) {
+  .spread .callout { display: none; }
+}
+@media (width < 64rem), (aspect-ratio < 11/10) {
+  .hero .callout { display: none; }
 }
 
 /* The hero's seam starts just above the middle and rises to the top as the stage is
@@ -159,20 +170,77 @@ html { scrollbar-color: var(--color-rule) var(--color-ground); scroll-padding-to
   right: clamp(4rem, 12vw, 13rem);
   --edge: linear-gradient(90deg, transparent, #000 16%);
 }
-/* phones drop the hero plate (Hero.tsx); the project keeps its own spread in Projects */
+/* phones drop the hero plate (Hero.tsx); the project keeps its own spread in Projects.
+   Between the two, an upright tablet or a half-screen window sets it top right, running down
+   beside the name, if there is the height; the seam follows the hero as it scrolls away.
+   The margins tuck the plate's empty head under the bar and its floor behind the name. */
+@media (width < 64rem), (aspect-ratio < 11/10) {
+  .hero .plate { --s: clamp(0, 0.55 - (var(--f, 0.5) - 0.5) * 1.6, 0.55); }
+  .hero-plate {
+    position: relative;
+    right: auto;
+    height: 66svh;
+    margin: -6svh 0 -16svh;
+    align-self: flex-end;
+  }
+}
+@media (width < 64rem) and (height < 56rem), (aspect-ratio < 11/10) and (height < 56rem) {
+  .hero-plate { display: none; }
+}
 
 /* ---------- project spreads ----------
-   Desktop: plate and label both pin for the article's extra 60svh; the seam falls from
-   all-drawing to all-lit between p = 0.15 and p = 0.75. Phones: no pin, the seam follows
-   the article's flow through the viewport instead. Sides alternate per spread. */
+   From 1024 px wide: plate and label both pin for the article's extra 60svh; the seam falls
+   from all-drawing to all-lit between p = 0.15 and p = 0.75, and the sides alternate.
+   Narrower (phones, most upright tablets, half-screen windows): stacked, no pin; the seam
+   follows the article's flow through the viewport instead. */
 .spread .plate { --s: clamp(0, (0.42 - var(--f, 0)) / 0.28, 1); }
-@media (min-width: 768px) {
+.spread-plate { margin-inline: auto; }
+.spread-label { --para: 1.25rem; --block: 2rem; --row: 0.75rem; --lead: 1.625rem; }
+@media (width >= 64rem) {
+  .spread-plate { margin-inline: 0; }
   .spread .plate { --s: clamp(0, (0.75 - var(--p, 0)) / 0.6, 1); }
   .spread-stage, .spread-label { position: sticky; top: 0; align-self: start; }
   .spread-stage { grid-column: 1 / span 7; grid-row: 1; }
   .spread-label { grid-column: 9 / span 4; grid-row: 1; }
   .spread-flip .spread-stage { grid-column: 6 / span 7; }
   .spread-flip .spread-label { grid-column: 1 / span 4; }
+
+  /* A pinned label has one window's height to live in. From 780 px tall it has its full
+     spacing; toward 590 px (a small laptop's window) it all tightens together, and it
+     centres in the space under the bar. Auto margins do the centring, so whatever still
+     doesn't fit runs off the bottom, never up under the bar. */
+  .spread { --slack: clamp(0px, 100svh - 590px, 190px); }
+  .spread-label {
+    padding-top: calc(4.5rem - var(--slack) * 0.379);
+    --para: calc(0.625rem + var(--slack) * 0.0526);
+    --block: calc(0.875rem + var(--slack) * 0.0947);
+    --row: calc(0.3125rem + var(--slack) * 0.0368);
+    --lead: calc(1.4375rem + var(--slack) * 0.0158);
+  }
+  .spread-label > :first-child { margin-top: auto; }
+  .spread-label > :last-child { margin-bottom: auto; }
+  /* a project page's label keeps clear of the bar at any height, so it has less room and
+     starts tightening sooner: 880 px down to 690 */
+  .spread-page { --slack: clamp(0px, 100svh - 690px, 190px); }
+  .spread-page .spread-label { padding-top: 5rem; }
+}
+/* Where the label would be too narrow or the window too short for it, it takes a fifth
+   column; a short window's plate is small enough not to miss it, and sits mid-column so
+   its callouts have the same ground on either side. */
+@media (64rem <= width < 80rem), (80rem <= width < 90rem) and (height <= 860px), (width >= 90rem) and (height <= 760px) {
+  .spread-stage { grid-column: 1 / span 6; }
+  .spread-label { grid-column: 8 / span 5; }
+  .spread-flip .spread-stage { grid-column: 7 / span 6; }
+  .spread-flip .spread-label { grid-column: 1 / span 5; }
+  .spread-plate { margin-inline: auto; }
+}
+/* Too short to pin a label in at all (a laptop zoomed in, mostly): the spread scrolls by at
+   its own height, and the seam follows its flow as it does when stacked. */
+@media (width >= 64rem) and (height < 34rem) {
+  .spread { height: auto; padding-block: 5rem 4rem; }
+  .spread .plate { --s: clamp(0, (0.42 - var(--f, 0)) / 0.28, 1); }
+  .spread-stage, .spread-label { position: static; height: auto; }
+  .spread-label, .spread-page .spread-label { padding-top: 0; }
 }
 
 /* ---------- project pages ----------
