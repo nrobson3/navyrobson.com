@@ -47,7 +47,10 @@ export function WorkPageView({ id }: { id: string }) {
                   {page.files.map((f) => (
                     <li key={f.href} className="border-b border-rule">
                       <a href={f.href} className="group flex items-baseline justify-between gap-6 py-4 text-ink">
-                        <span className="link">{f.label}</span>
+                        {/* the link sits inline in its cell, so a label that wraps is underlined line by line */}
+                        <span className="min-w-0 pb-1">
+                          <span className="link">{f.label}</span>
+                        </span>
                         {f.note && <span className="text-[0.875rem] text-graphite">{f.note}</span>}
                       </a>
                     </li>

@@ -132,6 +132,8 @@ export const next = {
     term: 'For product people and shops',
     line: 'I do CAD and design for manufacture: models in Fusion 360, moulded parts checked for draft and undercuts, and drawings a shop can quote from.',
     contact: 'Message me on LinkedIn',
+    or: 'or email',
+    email: 'navy.robson@gmail.com',
   },
 }
 
@@ -147,7 +149,7 @@ export const experience = {
   stats: [
     { term: 'Jobs', value: '20+' },
     { term: 'Job Success', value: '100%' },
-    { term: 'Rating', value: '5.0 on all 9 reviews' },
+    { term: 'Rating', value: '5.0 on all 10 reviews' },
     { term: 'Repeat clients', value: '3' },
   ],
   // Verbatim from the public Upwork reviews, cut at a sentence end where Upwork truncates.

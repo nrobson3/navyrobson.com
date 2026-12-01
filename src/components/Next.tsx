@@ -44,10 +44,16 @@ export function Next() {
           <div className="grid gap-x-8 gap-y-1 border-b border-rule py-4 md:grid-cols-[minmax(13rem,1fr)_2fr]">
             <dt className="text-graphite">{next.buyer.term}</dt>
             <dd className="max-w-[42em] leading-relaxed text-ink-soft">
-              {next.buyer.line}{' '}
-              <a className="link whitespace-nowrap" href={links.linkedin}>
-                {next.buyer.contact}
-              </a>
+              {next.buyer.line}
+              <span className="mt-1 block leading-loose">
+                <a className="link whitespace-nowrap" href={links.linkedin}>
+                  {next.buyer.contact}
+                </a>{' '}
+                {next.buyer.or}{' '}
+                <a className="link whitespace-nowrap" href={`mailto:${next.buyer.email}`}>
+                  {next.buyer.email}
+                </a>
+              </span>
             </dd>
           </div>
         </dl>
