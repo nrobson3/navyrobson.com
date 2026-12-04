@@ -149,15 +149,23 @@ export const experience = {
   stats: [
     { term: 'Jobs', value: '20+' },
     { term: 'Job Success', value: '100%' },
-    { term: 'Rating', value: '5.0 on all 10 reviews' },
+    { term: 'Rating', value: '5.0 on all 11 reviews' },
     { term: 'Repeat clients', value: '3' },
   ],
-  // Verbatim from the public Upwork reviews, cut at a sentence end where Upwork truncates.
-  // The ISO drawing review is under NDA and the recording-project one is not design work.
+  // Verbatim from the public Upwork reviews: whole sentences, cut at a sentence end where a
+  // review is long or Upwork truncates it. Ordered best first: what tells a buyer or a
+  // recruiter most leads, the narrowest job closes. The ISO drawing review is under NDA and
+  // the recording-project one is not design work.
   testimonials: [
     {
       quote:
-        'Navy took our unusual project and went above and beyond to deliver excellent results...',
+        'This was a fairly complex project that required more than just CAD modeling. It required an understanding of machining, cutting geometry, and how the tool would interact with the material during operation.',
+      source: 'Client review, Upwork, 5.0',
+      link: { label: 'Upwork profile and reviews', href: links.upwork },
+    },
+    {
+      quote:
+        'His design skill shows in his first-pass design options which were not just functionally working, but featured wholesome product design including safety, ease of use, ease of manufacturing.',
       source: 'Client review, Upwork, 5.0',
       link: { label: 'Upwork profile and reviews', href: links.upwork },
     },
@@ -169,8 +177,8 @@ export const experience = {
     },
     {
       quote:
-        'Navy did an excellent job on removing shading from our patent drawings that was considered not acceptable to the Patent office.',
-      source: 'Client review, patent drawings, Upwork, 5.0',
+        'Navy took our unusual project and went above and beyond to deliver excellent results...',
+      source: 'Client review, Upwork, 5.0',
       link: { label: 'Upwork profile and reviews', href: links.upwork },
     },
     {
@@ -182,6 +190,12 @@ export const experience = {
     {
       quote:
         'Navy has been a pleasure to hire! His clear and detailed explanations on what he will do and what you can expect for your preferred outcome are exceptional.',
+      source: 'Client review, patent drawings, Upwork, 5.0',
+      link: { label: 'Upwork profile and reviews', href: links.upwork },
+    },
+    {
+      quote:
+        'Navy did an excellent job on removing shading from our patent drawings that was considered not acceptable to the Patent office.',
       source: 'Client review, patent drawings, Upwork, 5.0',
       link: { label: 'Upwork profile and reviews', href: links.upwork },
     },
